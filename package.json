@@ -1,0 +1,19 @@
+{
+  "name": "cyber-guardian-design-pattern",
+  "version": "1.0.0",
+  "description": "Game edukasi keamanan digital yang menerapkan Creational Design Pattern.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "design-pattern",
+    "creational-pattern",
+    "educational-game",
+    "cyber-security"
+  ],
+  "author": "Cyber Guardian Team",
+  "license": "MIT"
+}

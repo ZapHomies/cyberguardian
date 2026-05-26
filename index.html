@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Guardian | Creational Design Pattern</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Cyber Guardian">
+      <section class="playfield-panel" aria-label="Area patroli">
+        <header class="top-strip">
+          <div>
+            <p class="eyebrow">Cyber Guardian</p>
+            <h1>Patroli Keamanan Digital</h1>
+          </div>
+          <div class="mission-counter">
+            <strong id="missionCount">0/4</strong>
+            <span>Misi selesai</span>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="640" aria-label="Peta misi Cyber Guardian"></canvas>
+        </div>
+
+        <nav class="mobile-controls" aria-label="Kontrol gerak">
+          <button type="button" data-move="up" aria-label="Atas">^</button>
+          <button type="button" data-move="left" aria-label="Kiri">&lt;</button>
+          <button type="button" data-move="down" aria-label="Bawah">v</button>
+          <button type="button" data-move="right" aria-label="Kanan">&gt;</button>
+        </nav>
+      </section>
+
+      <aside class="hud-panel" aria-label="Status permainan">
+        <section class="hud-block">
+          <p class="eyebrow">Guardian</p>
+          <div class="stat-line">
+            <span>HP</span>
+            <strong id="playerHp">100</strong>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <span id="playerHpBar"></span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Shield</span>
+              <strong id="playerShield">45</strong>
+            </div>
+            <div>
+              <span>Skor</span>
+              <strong id="playerScore">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-block level-block">
+          <p class="eyebrow">Level</p>
+          <h2 id="levelName">Level 1</h2>
+          <p id="levelDescription" class="status-text">Patroli awal Cyber Guardian.</p>
+          <div id="levelButtons" class="level-buttons" aria-label="Pilih level"></div>
+          <pre id="demoCall" class="code-call" aria-label="Contoh pemanggilan kode"></pre>
+        </section>
+
+        <section class="hud-block">
+          <p class="eyebrow">Objective</p>
+          <h2 id="currentObjective">Netralisir semua node ancaman</h2>
+          <p id="threatStatus" class="status-text">Kota digital belum aman.</p>
+          <button id="resetButton" type="button" class="primary-action">Mulai ulang</button>
+        </section>
+
+        <section class="hud-block log-block">
+          <p class="eyebrow">Security Log</p>
+          <ol id="eventLog" class="event-log"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <div id="missionDialog" class="modal-layer" hidden>
+      <section class="dialog-window" role="dialog" aria-modal="true" aria-labelledby="missionTitle">
+        <header class="dialog-header">
+          <div>
+            <p id="missionCode" class="eyebrow">Misi</p>
+            <h2 id="missionTitle">Judul misi</h2>
+          </div>
+          <button id="closeMissionButton" type="button" class="icon-button" aria-label="Tutup">x</button>
+        </header>
+
+        <div class="enemy-card">
+          <div>
+            <span id="enemyName">Threat</span>
+            <strong id="enemyHpText">0 HP</strong>
+          </div>
+          <div class="enemy-hp" aria-hidden="true">
+            <span id="enemyHpBar"></span>
+          </div>
+        </div>
+
+        <p id="missionBriefing" class="briefing"></p>
+        <p id="missionMeta" class="mission-meta"></p>
+        <h3 id="questionText" class="question-text">Pertanyaan</h3>
+        <div id="answerList" class="answer-list"></div>
+        <p id="feedbackText" class="feedback-text" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div id="endScreen" class="modal-layer" hidden>
+      <section class="dialog-window end-window" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+        <p class="eyebrow">Mission Report</p>
+        <h2 id="endTitle">Laporan akhir</h2>
+        <p id="endMessage" class="briefing"></p>
+        <button id="nextLevelButton" type="button" class="primary-action" hidden>Lanjut level</button>
+        <button id="playAgainButton" type="button" class="primary-action">Main lagi</button>
+      </section>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
